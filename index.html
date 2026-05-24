@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ejercicio Bootstrap 5</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <style>
+    /* ===== CLASES PROPIAS CON METODOLOGIA BEM ===== */
+
+    /* Bloque: hero */
+    .hero {
+      background-color: #f0f4ff;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .hero__titulo {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .hero__subtitulo {
+      color: #475569;
+      margin-bottom: 24px;
+    }
+
+    /* Bloque: mi-card */
+    .mi-card {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    .mi-card__imagen {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .mi-card__titulo {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .mi-card__texto {
+      color: #64748b;
+      font-size: 0.9rem;
+    }
+
+    /* Bloque: mi-form */
+    .mi-form {
+      background: #fff;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    .mi-form__label {
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Foco visible para accesibilidad */
+    :focus-visible {
+      outline: 3px solid #3b82f6;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== 5. NAVBAR con colapso mobile + ARIA ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary" role="navigation" aria-label="Navegacion principal">
+    <div class="container">
+      <a class="navbar-brand" href="#">MiSitio</a>
+
+      <!-- boton hamburguesa - con aria para accesibilidad -->
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#menuNavbar"
+        aria-controls="menuNavbar"
+        aria-expanded="false"
+        aria-label="Abrir menu de navegacion"
+      >
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="menuNavbar">
+        <ul class="navbar-nav ms-auto" role="menubar">
+          <li class="nav-item" role="none">
+            <a class="nav-link active" href="#" role="menuitem" aria-current="page">Inicio</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a class="nav-link" href="#" role="menuitem">Productos</a>
+          </li>
+          <li class="nav-item" role="none">
+            <a class="nav-link" href="#" role="menuitem">Contacto</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== 6. ALERTA informativa ===== -->
+  <div class="container mt-4">
+    <div class="alert alert-info alert-dismissible fade show" role="alert">
+      <strong>Informacion:</strong> Este es un ejercicio practico de Bootstrap 5 con todos sus componentes.
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar alerta"></button>
+    </div>
+  </div>
+
+  <!-- ===== HERO con BEM ===== -->
+  <section class="hero">
+    <h1 class="hero__titulo">Ejercicio Bootstrap 5</h1>
+    <p class="hero__subtitulo">Componentes, accesibilidad y metodologia BEM</p>
+
+    <!-- 2. BOTON con estado disabled -->
+    <button type="button" class="btn btn-primary me-2">Boton activo</button>
+    <button type="button" class="btn btn-secondary" disabled aria-disabled="true">Boton deshabilitado</button>
+  </section>
+
+  <div class="container my-5">
+    <div class="row g-4">
+
+      <!-- ===== 3. FORMULARIO con feedback de error ===== -->
+      <div class="col-lg-6">
+        <div class="mi-form">
+          <h2 class="h5 mb-4">Formulario de contacto</h2>
+
+          <div class="mb-3">
+            <label for="campoNombre" class="form-label mi-form__label">Nombre</label>
+            <input
+              type="text"
+              class="form-control is-invalid"
+              id="campoNombre"
+              placeholder="Tu nombre"
+              aria-describedby="errorNombre"
+              aria-invalid="true"
+            />
+            <!-- .invalid-feedback muestra el mensaje de error -->
+            <div class="invalid-feedback" id="errorNombre">
+              Por favor ingresa tu nombre.
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="campoEmail" class="form-label mi-form__label">Email</label>
+            <input
+              type="email"
+              class="form-control"
+              id="campoEmail"
+              placeholder="tu@email.com"
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100">Enviar</button>
+        </div>
+      </div>
+
+      <!-- ===== 4. CARD con imagen, titulo y texto ===== -->
+      <div class="col-lg-6">
+        <div class="card mi-card h-100">
+          <img
+            src="https://picsum.photos/seed/bootstrap/600/300"
+            alt="Imagen decorativa de ejemplo"
+            class="mi-card__imagen"
+          />
+          <div class="card-body">
+            <h3 class="card-title mi-card__titulo">Titulo de la card</h3>
+            <p class="card-text mi-card__texto">
+              Este es el texto descriptivo de la card. Bootstrap la estila con
+              sombra y bordes redondeados usando nuestras clases BEM propias.
+            </p>
+            <a href="#" class="btn btn-outline-primary">Ver mas</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== 6. CAROUSEL con 3 imagenes y controles ===== -->
+    <div class="mt-5">
+      <h2 class="h5 mb-3">Carousel</h2>
+
+      <div
+        id="miCarousel"
+        class="carousel slide"
+        data-bs-ride="carousel"
+        aria-label="Galeria de imagenes"
+      >
+        <!-- Indicadores -->
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="0"
+            class="active" aria-current="true" aria-label="Imagen 1"></button>
+          <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="1"
+            aria-label="Imagen 2"></button>
+          <button type="button" data-bs-target="#miCarousel" data-bs-slide-to="2"
+            aria-label="Imagen 3"></button>
+        </div>
+
+        <!-- Slides -->
+        <div class="carousel-inner rounded-3 overflow-hidden">
+          <div class="carousel-item active">
+            <img src="https://picsum.photos/seed/uno/900/400" class="d-block w-100" alt="Slide 1 - paisaje" />
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Slide 1</h5>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="https://picsum.photos/seed/dos/900/400" class="d-block w-100" alt="Slide 2 - ciudad" />
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Slide 2</h5>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <img src="https://picsum.photos/seed/tres/900/400" class="d-block w-100" alt="Slide 3 - naturaleza" />
+            <div class="carousel-caption d-none d-md-block">
+              <h5>Slide 3</h5>
+            </div>
+          </div>
+        </div>
+
+        <!-- Controles anterior/siguiente -->
+        <button class="carousel-control-prev" type="button"
+          data-bs-target="#miCarousel" data-bs-slide="prev"
+          aria-label="Imagen anterior">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button"
+          data-bs-target="#miCarousel" data-bs-slide="next"
+          aria-label="Imagen siguiente">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+
+  </div><!-- /container -->
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
